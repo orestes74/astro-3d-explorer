@@ -86,44 +86,52 @@
   },
   {
    "type": "star",
+   "i": 8310,
    "pos": [
     3.53,
     -15.3,
     -1260.56
    ],
-   "temp_k": 14546,
+   "name": "σ Ori",
+   "temp_k": 31000,
    "abs_mag": -4.25
   },
   {
    "type": "star",
+   "i": 800,
    "pos": [
     -8.03,
     -15.98,
     -1281.89
    ],
-   "temp_k": 16459,
+   "name": "HD 37744",
+   "temp_k": 26900,
    "abs_mag": -1.8
   },
   {
    "type": "star",
+   "i": 1622,
    "pos": [
     3.73,
     -16.7,
     -1394.25
    ],
-   "temp_k": 14634,
+   "name": "σ Ori E",
+   "temp_k": 25900,
    "abs_mag": -1.51
   },
   {
    "type": "star",
+   "i": 1623,
    "pos": [
     3.59,
     -15.83,
     -1307.9
    ],
-   "temp_k": 15119,
+   "name": "σ Ori D",
+   "temp_k": 25900,
    "abs_mag": -1.24
   }
  ],
- "credits": "Star positions and distances: ESA/Gaia/DPAC (Gaia DR3), Bailer-Jones et al. 2021; bright stars: Hipparcos (van Leeuwen 2007). Nebula depth is an artistic interpretation."
+ "credits": "Star positions and distances: ESA/Gaia/DPAC (Gaia DR3), Bailer-Jones et al. 2021; bright stars: Hipparcos (van Leeuwen 2007). Names: SIMBAD, CDS, Strasbourg. Nebula depth is an artistic interpretation."
 }

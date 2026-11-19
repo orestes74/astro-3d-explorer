@@ -30,6 +30,8 @@ def main():
         (out / f"{name}.json").write_text(json.dumps({"n": len(arr), "stride": stride, "cols": cols}))
         print(f"{name}: {len(arr):,}개 → {(out / f'{name}.json').stat().st_size / 1e6:.1f}MB")
     shutil.copy(src / "scene.json", out / "scene.json")
+    if (src / "labels.json").exists():          # 이름표(2b단계)
+        shutil.copy(src / "labels.json", out / "labels.json")
 
 
 if __name__ == "__main__":

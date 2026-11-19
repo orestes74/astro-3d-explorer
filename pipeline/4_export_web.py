@@ -77,10 +77,31 @@ def main():
         pois.append({"type": "gas", "pos": p.round(2).tolist()})
     for p in pick_points(neb["dust"].astype(np.float64), neb["dust_alpha"], 3, 5.0):
         pois.append({"type": "dust", "pos": p.round(2).tolist()})
+    # 이름표 (2b단계 결과가 있으면)
+    names_path = work / "names.json"
+    names = json.loads(names_path.read_text()) if names_path.exists() else {"stars": {}, "nebulae": []}
+    named = {int(k): v for k, v in names["stars"].items()}
+
     near_cloud = np.abs(dist2 - D) < 200
     for i in np.argsort(absmag + np.where(near_cloud, 0, 99))[:4]:
-        pois.append({"type": "star", "pos": xyz[i].round(2).tolist(),
-                     "temp_k": int(T[i]), "abs_mag": round(float(absmag[i]), 2)})
+        pois.append({"type": "star", "i": int(i), "pos": xyz[i].round(2).tolist(),
+                     "name": named.get(int(i), {}).get("name"),
+                     "temp_k": int(named.get(int(i), {}).get("temp_sp") or T[i]),
+                     "abs_mag": round(float(absmag[i]), 2)})
+
+    # 별 정보 카드·이름표용: 별 순서는 stars.bin과 같음
+    sid = s["source_id"]
+    labels = {
+        "ids": [("Gaia DR3 %d" % v) if v > 0 else ("HIP %d" % -v) for v in sid],
+        "rel_err": np.round(np.nan_to_num(s["rel_err"], nan=9.99), 3).tolist(),
+        "dist_ly": np.round(dist, 1).tolist(),          # 실측 거리 (구름에 옮긴 별도 원래 값)
+        "placed": np.flatnonzero(unsure).tolist(),       # 거리 불확실해 구름 거리에 둔 별
+        "temp_k": np.round(T, -1).astype(int).tolist(),
+        "named": {str(k): v for k, v in named.items()},
+        "nebulae": [{**{k: n[k] for k in ("name", "alt", "type_ko")},
+                     "pos": (np.array(n["dir"]) * D).round(2).tolist()} for n in names["nebulae"]],
+    }
+    (out / "labels.json").write_text(json.dumps(labels, ensure_ascii=False, separators=(",", ":")))
 
     meta = {
         "title": a.title,
@@ -92,7 +113,8 @@ def main():
         "stars_placed_at_cloud": int(unsure.sum()),
         "pois": pois,
         "credits": "Star positions and distances: ESA/Gaia/DPAC (Gaia DR3), Bailer-Jones et al. 2021; "
-                   "bright stars: Hipparcos (van Leeuwen 2007). Nebula depth is an artistic interpretation.",
+                   "bright stars: Hipparcos (van Leeuwen 2007). Names: SIMBAD, CDS, Strasbourg. "
+                   "Nebula depth is an artistic interpretation.",
     }
     (out / "scene.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
     mb = sum(f.stat().st_size for f in out.glob("*.bin")) / 1e6

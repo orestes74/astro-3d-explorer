@@ -1,0 +1,1244 @@
+{
+ "stars": {
+  "65": {
+   "name": "HD 37333",
+   "tier": 2,
+   "alt": [
+    "HIP 26456"
+   ],
+   "sp": "A1Va(Si)",
+   "sp_ko": "백색 주계열 별",
+   "temp_sp": 9600,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "159": {
+   "name": "HD 294338",
+   "tier": 2,
+   "alt": [],
+   "sp": "G5",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "217": {
+   "name": "HD 37927",
+   "tier": 2,
+   "alt": [],
+   "sp": "B8III/IV",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 13600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "330": {
+   "name": "HD 294336",
+   "tier": 2,
+   "alt": [],
+   "sp": "F8",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "526": {
+   "name": "HD 294335",
+   "tier": 2,
+   "alt": [],
+   "sp": "F5",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6700,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "602": {
+   "name": "HD 294334",
+   "tier": 2,
+   "alt": [],
+   "sp": "F5",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6700,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "618": {
+   "name": "HD 294333",
+   "tier": 2,
+   "alt": [],
+   "sp": "F0",
+   "sp_ko": "황백색 별",
+   "temp_sp": 7300,
+   "otype": "**",
+   "type_ko": "쌍성"
+  },
+  "656": {
+   "name": "HD 38249",
+   "tier": 2,
+   "alt": [
+    "HIP 27056"
+   ],
+   "sp": "A8V",
+   "sp_ko": "백색 주계열 별",
+   "temp_sp": 7900,
+   "otype": "Em*",
+   "type_ko": "방출선 별"
+  },
+  "725": {
+   "name": "HD 294331",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "PM*",
+   "type_ko": "고유운동 큰 별"
+  },
+  "782": {
+   "name": "HD 294305",
+   "tier": 2,
+   "alt": [],
+   "sp": "K0",
+   "sp_ko": "주황색 별",
+   "temp_sp": 5200,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "800": {
+   "name": "HD 37744",
+   "tier": 2,
+   "alt": [
+    "HIP 26713"
+   ],
+   "sp": "B1.5V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 26900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "879": {
+   "name": "HD 294304",
+   "tier": 2,
+   "alt": [],
+   "sp": "B6V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 17700,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "888": {
+   "name": "HD 37806",
+   "tier": 2,
+   "alt": [
+    "HIP 26752"
+   ],
+   "sp": "B9/9.5II/III",
+   "sp_ko": "뜨거운 청백색 별",
+   "temp_sp": 11500,
+   "otype": "Be*",
+   "type_ko": "Be 별"
+  },
+  "1022": {
+   "name": "HD 294300",
+   "tier": 2,
+   "alt": [],
+   "sp": "G5e",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5600,
+   "otype": "TT*",
+   "type_ko": "황소자리 T형 별 (아기 별)"
+  },
+  "1052": {
+   "name": "V1147 Ori",
+   "tier": 2,
+   "alt": [
+    "HD 37633"
+   ],
+   "sp": "B9.5IIIpSi",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 10500,
+   "otype": "a2*",
+   "type_ko": "a2*"
+  },
+  "1137": {
+   "name": "HD 294301",
+   "tier": 2,
+   "alt": [],
+   "sp": "F2",
+   "sp_ko": "황백색 별",
+   "temp_sp": 7000,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "1288": {
+   "name": "HD 37686",
+   "tier": 2,
+   "alt": [],
+   "sp": "B9.5V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 10500,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "1318": {
+   "name": "HD 37699",
+   "tier": 2,
+   "alt": [
+    "HIP 26694"
+   ],
+   "sp": "B5III",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 19700,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1320": {
+   "name": "HD 294297",
+   "tier": 2,
+   "alt": [],
+   "sp": "G2:",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5800,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "1333": {
+   "name": "HD 294303",
+   "tier": 2,
+   "alt": [],
+   "sp": "F8",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "1339": {
+   "name": "HD 294302",
+   "tier": 2,
+   "alt": [],
+   "sp": "F8",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "1415": {
+   "name": "HD 294330",
+   "tier": 2,
+   "alt": [],
+   "sp": "F2",
+   "sp_ko": "황백색 별",
+   "temp_sp": 7000,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "1534": {
+   "name": "HD 37805",
+   "tier": 2,
+   "alt": [
+    "HIP 26756"
+   ],
+   "sp": "A8/9V",
+   "sp_ko": "백색 별",
+   "temp_sp": 7900,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1549": {
+   "name": "HD 37903",
+   "tier": 2,
+   "alt": [
+    "HIP 26816"
+   ],
+   "sp": "B3IV",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 23800,
+   "otype": "Em*",
+   "type_ko": "방출선 별"
+  },
+  "1574": {
+   "name": "HD 37525Ab",
+   "tier": 2,
+   "alt": [
+    "HIP 26579"
+   ],
+   "sp": "B5V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 19700,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1619": {
+   "name": "σ Ori C",
+   "tier": 1,
+   "alt": [],
+   "sp": "A2Vn",
+   "sp_ko": "백색 주계열 별",
+   "temp_sp": 9300,
+   "otype": "Y*?",
+   "type_ko": "갓 태어난 별 후보"
+  },
+  "1622": {
+   "name": "σ Ori E",
+   "tier": 1,
+   "alt": [
+    "V1030 Ori",
+    "HD 37479"
+   ],
+   "sp": "B2IV-Vp_He",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 25900,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1623": {
+   "name": "σ Ori D",
+   "tier": 1,
+   "alt": [
+    "HD 37468D",
+    "HIP 26551"
+   ],
+   "sp": "B2V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 25900,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1686": {
+   "name": "HD 37564",
+   "tier": 2,
+   "alt": [],
+   "sp": "A8V",
+   "sp_ko": "백색 주계열 별",
+   "temp_sp": 7900,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1716": {
+   "name": "HD 294272A",
+   "tier": 2,
+   "alt": [],
+   "sp": "B9.5III",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 10500,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1723": {
+   "name": "HD 294272B",
+   "tier": 2,
+   "alt": [],
+   "sp": "B8V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 13600,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1727": {
+   "name": "HD 294271",
+   "tier": 2,
+   "alt": [],
+   "sp": "B5V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 19700,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1880": {
+   "name": "HD 294299",
+   "tier": 2,
+   "alt": [],
+   "sp": "A6",
+   "sp_ko": "백색 별",
+   "temp_sp": 8400,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "1917": {
+   "name": "HD 294298",
+   "tier": 2,
+   "alt": [],
+   "sp": "G2.0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5800,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "2032": {
+   "name": "SO210457",
+   "tier": 1,
+   "alt": [],
+   "sp": "F3.5",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6900,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "2042": {
+   "name": "HD 294269",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "SB*",
+   "type_ko": "분광 쌍성"
+  },
+  "2214": {
+   "name": "HD 294268",
+   "tier": 2,
+   "alt": [],
+   "sp": "F6e",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6500,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "2611": {
+   "name": "HD 290814",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "2641": {
+   "name": "HD 290815",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "2913": {
+   "name": "ζ Ori C",
+   "tier": 1,
+   "alt": [],
+   "sp": "",
+   "sp_ko": "",
+   "temp_sp": null,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "2938": {
+   "name": "HD 37641",
+   "tier": 2,
+   "alt": [],
+   "sp": "B8V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 13600,
+   "otype": "V*",
+   "type_ko": "변광성"
+  },
+  "3018": {
+   "name": "HD 38087",
+   "tier": 2,
+   "alt": [
+    "HIP 26939"
+   ],
+   "sp": "B3II",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 23800,
+   "otype": "Or*",
+   "type_ko": "오리온형 변광성"
+  },
+  "3106": {
+   "name": "HD 290855",
+   "tier": 2,
+   "alt": [],
+   "sp": "F0",
+   "sp_ko": "황백색 별",
+   "temp_sp": 7300,
+   "otype": "Em*",
+   "type_ko": "방출선 별"
+  },
+  "3113": {
+   "name": "HD 290854",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "SB*",
+   "type_ko": "분광 쌍성"
+  },
+  "3131": {
+   "name": "HD 290853",
+   "tier": 2,
+   "alt": [],
+   "sp": "A2",
+   "sp_ko": "백색 별",
+   "temp_sp": 9300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "3368": {
+   "name": "HD 290852",
+   "tier": 2,
+   "alt": [],
+   "sp": "F5",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6700,
+   "otype": "PM*",
+   "type_ko": "고유운동 큰 별"
+  },
+  "3445": {
+   "name": "NGC 2024 IRS 1",
+   "tier": 1,
+   "alt": [],
+   "sp": "B0.5V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 29000,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "3500": {
+   "name": "HD 290812",
+   "tier": 2,
+   "alt": [],
+   "sp": "G5",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "3519": {
+   "name": "HD 290813",
+   "tier": 2,
+   "alt": [],
+   "sp": "B8",
+   "sp_ko": "뜨거운 청백색 별",
+   "temp_sp": 13600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "3541": {
+   "name": "HD 290811",
+   "tier": 2,
+   "alt": [],
+   "sp": "F5",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6700,
+   "otype": "Em*",
+   "type_ko": "방출선 별"
+  },
+  "3601": {
+   "name": "V1197 Ori",
+   "tier": 2,
+   "alt": [
+    "HD 38099",
+    "HIP 26953"
+   ],
+   "sp": "K4+III",
+   "sp_ko": "주황색 별",
+   "temp_sp": 4700,
+   "otype": "SB*",
+   "type_ko": "분광 쌍성"
+  },
+  "3860": {
+   "name": "HD 294227",
+   "tier": 2,
+   "alt": [],
+   "sp": "K",
+   "sp_ko": "주황색 별",
+   "temp_sp": 4500,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "3872": {
+   "name": "HD 294226",
+   "tier": 2,
+   "alt": [],
+   "sp": "F8",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "3875": {
+   "name": "HD 37141",
+   "tier": 2,
+   "alt": [
+    "HIP 26312"
+   ],
+   "sp": "A0V",
+   "sp_ko": "백색 주계열 별",
+   "temp_sp": 9800,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "3974": {
+   "name": "HD 290704",
+   "tier": 2,
+   "alt": [],
+   "sp": "F5",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6700,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "4295": {
+   "name": "HD 290772",
+   "tier": 2,
+   "alt": [],
+   "sp": "F6Ve",
+   "sp_ko": "황백색 주계열 별",
+   "temp_sp": 6500,
+   "otype": "TT*",
+   "type_ko": "황소자리 T형 별 (아기 별)"
+  },
+  "4428": {
+   "name": "HD 290773",
+   "tier": 2,
+   "alt": [],
+   "sp": "F5",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6700,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "4713": {
+   "name": "HD 290689",
+   "tier": 2,
+   "alt": [],
+   "sp": "B8",
+   "sp_ko": "뜨거운 청백색 별",
+   "temp_sp": 13600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "4725": {
+   "name": "HD 290688",
+   "tier": 2,
+   "alt": [],
+   "sp": "A5",
+   "sp_ko": "백색 별",
+   "temp_sp": 8600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "5029": {
+   "name": "HD 37524",
+   "tier": 2,
+   "alt": [],
+   "sp": "B9V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 11500,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "5403": {
+   "name": "HD 290771",
+   "tier": 2,
+   "alt": [],
+   "sp": "K0",
+   "sp_ko": "주황색 별",
+   "temp_sp": 5200,
+   "otype": "RB?",
+   "type_ko": "RB?"
+  },
+  "5524": {
+   "name": "X Ori",
+   "tier": 2,
+   "alt": [],
+   "sp": "M9",
+   "sp_ko": "붉은 별",
+   "temp_sp": 2700,
+   "otype": "Mi*",
+   "type_ko": "Mi*"
+  },
+  "5548": {
+   "name": "HD 37389",
+   "tier": 2,
+   "alt": [],
+   "sp": "B8/9V",
+   "sp_ko": "뜨거운 청백색 별",
+   "temp_sp": 13600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "5740": {
+   "name": "HD 290768",
+   "tier": 2,
+   "alt": [],
+   "sp": "A7",
+   "sp_ko": "백색 별",
+   "temp_sp": 8200,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "5819": {
+   "name": "HD 37173",
+   "tier": 2,
+   "alt": [
+    "HIP 26334"
+   ],
+   "sp": "B6II",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 17700,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "5827": {
+   "name": "HD 290687B",
+   "tier": 2,
+   "alt": [],
+   "sp": "",
+   "sp_ko": "",
+   "temp_sp": null,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "5828": {
+   "name": "HD 290687A",
+   "tier": 2,
+   "alt": [],
+   "sp": "",
+   "sp_ko": "",
+   "temp_sp": null,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "5915": {
+   "name": "HD 290686",
+   "tier": 2,
+   "alt": [],
+   "sp": "A5",
+   "sp_ko": "백색 별",
+   "temp_sp": 8600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "6108": {
+   "name": "HD 290685",
+   "tier": 2,
+   "alt": [],
+   "sp": "K0",
+   "sp_ko": "주황색 별",
+   "temp_sp": 5200,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "6288": {
+   "name": "V1299 Ori",
+   "tier": 2,
+   "alt": [],
+   "sp": "B",
+   "sp_ko": "뜨거운 청백색 별",
+   "temp_sp": 19700,
+   "otype": "LP?",
+   "type_ko": "LP?"
+  },
+  "6340": {
+   "name": "HD 37344",
+   "tier": 2,
+   "alt": [],
+   "sp": "B9V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 11500,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "6347": {
+   "name": "HD 37272",
+   "tier": 2,
+   "alt": [
+    "HIP 26405"
+   ],
+   "sp": "B7III/IV",
+   "sp_ko": "뜨거운 청백색 초거성",
+   "temp_sp": 15600,
+   "otype": "Pu*",
+   "type_ko": "맥동 변광성"
+  },
+  "6385": {
+   "name": "HD 290770",
+   "tier": 2,
+   "alt": [],
+   "sp": "B9",
+   "sp_ko": "뜨거운 청백색 별",
+   "temp_sp": 11500,
+   "otype": "Or*",
+   "type_ko": "오리온형 변광성"
+  },
+  "6600": {
+   "name": "HD 290769",
+   "tier": 2,
+   "alt": [],
+   "sp": "F8",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "6791": {
+   "name": "HD 290674",
+   "tier": 2,
+   "alt": [],
+   "sp": "A0",
+   "sp_ko": "백색 별",
+   "temp_sp": 9800,
+   "otype": "Em*",
+   "type_ko": "방출선 별"
+  },
+  "6798": {
+   "name": "HD 290673",
+   "tier": 2,
+   "alt": [],
+   "sp": "A2",
+   "sp_ko": "백색 별",
+   "temp_sp": 9300,
+   "otype": "SB*",
+   "type_ko": "분광 쌍성"
+  },
+  "6830": {
+   "name": "HD 37321A",
+   "tier": 2,
+   "alt": [],
+   "sp": "",
+   "sp_ko": "",
+   "temp_sp": null,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "6976": {
+   "name": "HD 290765",
+   "tier": 2,
+   "alt": [],
+   "sp": "A0",
+   "sp_ko": "백색 별",
+   "temp_sp": 9800,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7019": {
+   "name": "HD 37662",
+   "tier": 2,
+   "alt": [],
+   "sp": "A3V",
+   "sp_ko": "백색 주계열 별",
+   "temp_sp": 9100,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7041": {
+   "name": "HD 37661",
+   "tier": 2,
+   "alt": [],
+   "sp": "F5/6V",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6700,
+   "otype": "PM*",
+   "type_ko": "고유운동 큰 별"
+  },
+  "7108": {
+   "name": "V901 Ori",
+   "tier": 2,
+   "alt": [
+    "HD 37776",
+    "HIP 26742"
+   ],
+   "sp": "B2V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 25900,
+   "otype": "V*",
+   "type_ko": "변광성"
+  },
+  "7147": {
+   "name": "HD 37577",
+   "tier": 2,
+   "alt": [],
+   "sp": "A0V",
+   "sp_ko": "백색 주계열 별",
+   "temp_sp": 9800,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7165": {
+   "name": "HD 290809",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7250": {
+   "name": "HD 37607",
+   "tier": 2,
+   "alt": [],
+   "sp": "B9.5V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 10500,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7258": {
+   "name": "HD 37674",
+   "tier": 2,
+   "alt": [
+    "HIP 26683"
+   ],
+   "sp": "B5V(n)",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 19700,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7265": {
+   "name": "HD 290808",
+   "tier": 2,
+   "alt": [],
+   "sp": "F8",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7272": {
+   "name": "HD 37660",
+   "tier": 2,
+   "alt": [
+    "HIP 26668"
+   ],
+   "sp": "A2II",
+   "sp_ko": "백색 초거성",
+   "temp_sp": 9300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7330": {
+   "name": "V1403 Ori",
+   "tier": 2,
+   "alt": [
+    "HD 290807"
+   ],
+   "sp": "G5",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5600,
+   "otype": "EB*",
+   "type_ko": "식쌍성"
+  },
+  "7448": {
+   "name": "HD 290767",
+   "tier": 2,
+   "alt": [],
+   "sp": "K0",
+   "sp_ko": "주황색 별",
+   "temp_sp": 5200,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7488": {
+   "name": "HD 290761",
+   "tier": 2,
+   "alt": [],
+   "sp": "A",
+   "sp_ko": "백색 별",
+   "temp_sp": 8600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7557": {
+   "name": "HD 290766",
+   "tier": 2,
+   "alt": [],
+   "sp": "A0",
+   "sp_ko": "백색 별",
+   "temp_sp": 9800,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7626": {
+   "name": "HD 37506",
+   "tier": 2,
+   "alt": [],
+   "sp": "F3/5IV/V",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7651": {
+   "name": "HD 290760",
+   "tier": 2,
+   "alt": [],
+   "sp": "K7",
+   "sp_ko": "주황색 별",
+   "temp_sp": 4200,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7698": {
+   "name": "HD 290759",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7700": {
+   "name": "HD 290758",
+   "tier": 2,
+   "alt": [],
+   "sp": "A0",
+   "sp_ko": "백색 별",
+   "temp_sp": 9800,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7745": {
+   "name": "HD 290757",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7796": {
+   "name": "V1247 Ori",
+   "tier": 2,
+   "alt": [
+    "HD 290764"
+   ],
+   "sp": "F0V",
+   "sp_ko": "황백색 주계열 별",
+   "temp_sp": 7300,
+   "otype": "dS*",
+   "type_ko": "dS*"
+  },
+  "7955": {
+   "name": "HD 37397",
+   "tier": 2,
+   "alt": [
+    "HIP 26508"
+   ],
+   "sp": "B3V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 23800,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "7973": {
+   "name": "HD 290763",
+   "tier": 2,
+   "alt": [],
+   "sp": "G0",
+   "sp_ko": "태양 같은 노란 별",
+   "temp_sp": 5900,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "8017": {
+   "name": "HD 290750",
+   "tier": 2,
+   "alt": [],
+   "sp": "A3",
+   "sp_ko": "백색 별",
+   "temp_sp": 9100,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "8019": {
+   "name": "HD 290762",
+   "tier": 2,
+   "alt": [],
+   "sp": "F8",
+   "sp_ko": "황백색 별",
+   "temp_sp": 6300,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "8022": {
+   "name": "HD 37491",
+   "tier": 2,
+   "alt": [],
+   "sp": "K0III",
+   "sp_ko": "주황색 초거성",
+   "temp_sp": 5200,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "8085": {
+   "name": "HD 37443",
+   "tier": 2,
+   "alt": [],
+   "sp": "F2V",
+   "sp_ko": "황백색 주계열 별",
+   "temp_sp": 7000,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "8202": {
+   "name": "HD 290749",
+   "tier": 2,
+   "alt": [],
+   "sp": "B8",
+   "sp_ko": "뜨거운 청백색 별",
+   "temp_sp": 13600,
+   "otype": "*",
+   "type_ko": "별"
+  },
+  "8310": {
+   "name": "σ Ori",
+   "tier": 1,
+   "alt": [
+    "48 Ori",
+    "HD 37468",
+    "HIP 26549"
+   ],
+   "sp": "O9.5V+B0.2V(n)",
+   "sp_ko": "아주 뜨거운 청색 주계열 별",
+   "temp_sp": 31000,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "8311": {
+   "name": "σ Ori D",
+   "tier": 1,
+   "alt": [
+    "HD 37468D",
+    "HIP 26551"
+   ],
+   "sp": "B2V",
+   "sp_ko": "뜨거운 청백색 주계열 별",
+   "temp_sp": 25900,
+   "otype": "Y*O",
+   "type_ko": "갓 태어난 별"
+  },
+  "8313": {
+   "name": "알니탁",
+   "tier": 1,
+   "alt": [
+    "Alnitak",
+    "ζ Ori",
+    "50 Ori"
+   ],
+   "sp": "O9.7Ib+B0III",
+   "sp_ko": "아주 뜨거운 청색 초거성",
+   "temp_sp": 30700,
+   "otype": "**",
+   "type_ko": "쌍성"
+  },
+  "8312": {
+   "name": "HD 37904",
+   "tier": 2,
+   "alt": [
+    "HIP 26820"
+   ],
+   "sp": "F0V",
+   "sp_ko": "황백색 주계열 별",
+   "temp_sp": 7300,
+   "otype": "**",
+   "type_ko": "쌍성"
+  }
+ },
+ "nebulae": [
+  {
+   "name": "불꽃 성운",
+   "alt": [
+    "Flame Nebula",
+    "NGC 2024"
+   ],
+   "otype": "HII",
+   "type_ko": "발광 성운",
+   "ra": 85.42791666666668,
+   "dec": -1.912222222222222,
+   "dir": [
+    -0.004249862409457426,
+    0.0040387031493989145,
+    -0.9999828136255001
+   ],
+   "rank": 0
+  },
+  {
+   "name": "말머리 성운",
+   "alt": [
+    "Horsehead Nebula",
+    "IC 434"
+   ],
+   "otype": "DNe",
+   "type_ko": "암흑 성운",
+   "ra": 85.24583333333334,
+   "dec": -2.4583333333333335,
+   "dir": [
+    -0.005149501279735347,
+    -0.005967421360154698,
+    -0.9999689357769472
+   ],
+   "rank": 0
+  },
+  {
+   "name": "시그마 오리온 성단",
+   "alt": [
+    "Garrison 1",
+    "sig Ori Cluster",
+    "sigma Ori Cluster"
+   ],
+   "otype": "OpC",
+   "type_ko": "산개 성단",
+   "ra": 84.675,
+   "dec": -2.6,
+   "dir": [
+    0.0029836731875505784,
+    -0.012214677540773988,
+    -0.9999209465487183
+   ],
+   "rank": 0
+  },
+  {
+   "name": "IC 431",
+   "alt": [
+    "IC 432"
+   ],
+   "otype": "RNe",
+   "type_ko": "반사 성운",
+   "ra": 85.25,
+   "dec": -1.6,
+   "dir": [
+    0.0007736631548425077,
+    0.007792660784361048,
+    -0.9999693374715161
+   ],
+   "rank": 2
+  },
+  {
+   "name": "IC 435",
+   "alt": [],
+   "otype": "RNe",
+   "type_ko": "반사 성운",
+   "ra": 85.75208333333333,
+   "dec": -2.3125,
+   "dir": [
+    -0.012224316768359902,
+    -0.00010587545267948251,
+    -0.9999252746430282
+   ],
+   "rank": 2
+  },
+  {
+   "name": "NGC 2023",
+   "alt": [],
+   "otype": "RNe",
+   "type_ko": "반사 성운",
+   "ra": 85.4078844555898,
+   "dec": -2.2645107495667616,
+   "dir": [
+    -0.006387400221846876,
+    -0.0017369426159354745,
+    -0.9999780918343936
+   ],
+   "rank": 2
+  }
+ ],
+ "credits": "Names: SIMBAD database, CDS, Strasbourg (Wenger et al. 2000)"
+}
