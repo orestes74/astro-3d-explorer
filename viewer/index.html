@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dive into My Nebula</title>
+<style>
+  :root { --fg:#e8ecf4; --dim:#9aa3b5; --panel:rgba(10,12,20,.72); --line:rgba(255,255,255,.14); --accent:#ff6b8b; }
+  html,body { margin:0; height:100%; background:#000; color:var(--fg); font-family:'Pretendard','Noto Sans KR',system-ui,sans-serif; overflow:hidden; }
+  canvas#gl { display:block; width:100vw; height:100vh; cursor:grab; }
+  canvas#gl:active { cursor:grabbing; }
+  .box { position:fixed; background:var(--panel); border:1px solid var(--line); border-radius:10px; backdrop-filter:blur(6px); padding:12px 14px; font-size:13px; }
+  #hud { left:16px; top:16px; min-width:230px; }
+  #hud h1 { font-size:15px; margin:0 0 6px; }
+  #hud .row { display:flex; justify-content:space-between; gap:12px; color:var(--dim); line-height:1.7; }
+  #hud .row b { color:var(--fg); font-weight:600; font-variant-numeric:tabular-nums; }
+  #panel { right:16px; top:16px; width:250px; display:flex; flex-direction:column; gap:8px; }
+  #panel button { all:unset; cursor:pointer; text-align:center; padding:8px 10px; border-radius:7px; border:1px solid var(--line); background:rgba(255,255,255,.06); }
+  #panel button:hover { background:rgba(255,255,255,.13); }
+  #panel button.primary { background:var(--accent); color:#1a0710; font-weight:700; border-color:transparent; }
+  #panel label { display:flex; align-items:center; justify-content:space-between; gap:8px; color:var(--dim); }
+  #panel input[type=number] { width:90px; background:#0006; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
+  #panel input[type=range] { width:120px; }
+  #help { left:16px; bottom:16px; color:var(--dim); line-height:1.6; max-width:420px; }
+  #help b { color:var(--fg); }
+  #caption { position:fixed; left:50%; bottom:64px; transform:translateX(-50%); font-size:clamp(14px, 2.4vw, 22px); white-space:nowrap; font-weight:600; text-shadow:0 2px 12px #000; opacity:0; transition:opacity .8s; pointer-events:none; text-align:center; }
+  #loading { position:fixed; inset:0; display:grid; place-items:center; font-size:16px; color:var(--dim); }
+  .hidden { display:none !important; }
+  @media (max-width:700px) { #help { display:none; } #panel { width:200px; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }</script>
+</head>
+<body>
+<div id="loading">우주 데이터를 불러오는 중…</div>
+<canvas id="gl"></canvas>
+
+<div id="hud" class="box">
+  <h1 id="title">My Nebula</h1>
+  <div class="row">지구로부터 <b id="dEarth">0 광년</b></div>
+  <div class="row">성운 구름까지 <b id="dCloud">-</b></div>
+  <div class="row">가장 가까운 별 <b id="dStar">-</b></div>
+  <div class="row">속도 <b id="speed">-</b></div>
+  <div class="row">화각 <b id="fov">-</b></div>
+  <div class="row">모드 <b id="mode">자유 탐사</b></div>
+</div>
+
+<div id="panel" class="box">
+  <button id="btnHome">📷 내 사진 구도로 돌아가기</button>
+  <label>여행 번호 <input id="seed" type="number" min="1" max="999999"></label>
+  <label>영상으로 저장 <input id="rec" type="checkbox"></label>
+  <button id="btnDive" class="primary">🎲 다이브 시작</button>
+  <button id="btnPostcard">🖼 지금 장면을 엽서로 저장</button>
+  <label>가스 밝기 <input id="gasGain" type="range" min="0.1" max="3" step="0.05" value="1"></label>
+  <label>먼지 진하기 <input id="dustGain" type="range" min="0" max="2" step="0.05" value="0.6"></label>
+  <label>장식용 먼 별 <input id="bgStars" type="checkbox" checked></label>
+</div>
+
+<div id="help" class="box">
+  <b>마우스 드래그</b> 둘러보기 · <b>W A S D</b> 이동 · <b>Q E</b> 아래/위 · <b>Shift</b> 빠르게<br>
+  <b>휠</b> 속도 조절 · <b>[ ]</b> 화각(줌) · <b>Esc</b> 다이브 멈춤<br>
+  별 위치·거리는 Gaia 실측 데이터, 성운의 두께와 굴곡은 해석입니다. 장식용 먼 별은 실제 데이터가 아닙니다.
+</div>
+<div id="caption"></div>
+
+<script type="module">
+import * as THREE from 'three';
+
+const $ = id => document.getElementById(id);
+const LY_PER_PC = 3.26156;
+
+// ── 데이터 불러오기 ──────────────────────────────────────────
+const meta = await (await fetch('data/scene.json')).json();
+const loadF32 = async n => new Float32Array(await (await fetch('data/' + n)).arrayBuffer());
+const [S, G, Du] = await Promise.all([loadF32('stars.bin'), loadF32('gas.bin'), loadF32('dust.bin')]);
+$('title').textContent = meta.title;
+document.title = meta.title + ' · Dive';
+const D = meta.cloud_distance_ly;
+const PHOTO_FOV_Y = meta.fov_y_deg, PHOTO_FOV_X = meta.fov_x_deg;
+
+// ── 렌더러, 카메라 ───────────────────────────────────────────
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(PHOTO_FOV_Y, 1, 0.01, 200000);
+camera.rotation.order = 'YXZ';
+
+function photoFov() {   // 창 비율에 맞춰 사진 전체가 들어오는 세로 화각
+  const a = innerWidth / innerHeight, pa = PHOTO_FOV_X / PHOTO_FOV_Y;
+  if (a >= pa) return PHOTO_FOV_Y;
+  return 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(PHOTO_FOV_X / 2)) / a));
+}
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+// ── 셰이더 ───────────────────────────────────────────────────
+const starMat = new THREE.ShaderMaterial({
+  uniforms: { uMagRef: { value: 6.5 }, uSize: { value: 12.0 }, uFovGain: { value: 1 }, uPR: { value: renderer.getPixelRatio() } },
+  vertexShader: `
+    attribute vec3 color; attribute float absmag;
+    uniform float uMagRef, uSize, uFovGain, uPR;
+    varying vec3 vColor; varying float vA;
+    void main() {
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      gl_Position = projectionMatrix * mv;
+      float dly = max(length(position - cameraPosition), 1e-3);
+      float m = absmag + 5.0 * log(dly / ${LY_PER_PC} / 10.0) / log(10.0);   // 지금 위치에서의 겉보기 등급
+      float f = pow(pow(10.0, -0.4 * (m - uMagRef)) * uFovGain, 0.25);
+      gl_PointSize = clamp(f * uSize, 1.2, 96.0) * uPR;
+      vA = clamp(f * 1.6, 0.06, 1.0);
+      vColor = color;
+      if (mv.z > 0.0) gl_PointSize = 0.0;
+    }`,
+  fragmentShader: `
+    varying vec3 vColor; varying float vA;
+    void main() {
+      vec2 p = gl_PointCoord * 2.0 - 1.0; float r2 = dot(p, p);
+      if (r2 > 1.0) discard;
+      float core = exp(-r2 * 22.0), halo = exp(-r2 * 4.0) * 0.32;
+      gl_FragColor = vec4((vColor * (core + halo) + core * 0.55) * vA, 1.0);
+    }`,
+  blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true,
+});
+
+const spriteVS = (extra) => `
+  attribute float size; ${extra.attr}
+  uniform float uProj, uPR; ${extra.uni}
+  varying float vA; ${extra.vary}
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * mv;
+    float z = -mv.z;
+    float px = size * uProj / max(z, 1e-3);
+    float cap = 180.0;
+    vA = smoothstep(0.15, 2.5, z) * (px > cap ? cap / px : 1.0);
+    gl_PointSize = (z > 0.0) ? min(px, cap) * uPR : 0.0;
+    ${extra.body}
+  }`;
+const gasMat = new THREE.ShaderMaterial({
+  uniforms: { uProj: { value: 1 }, uPR: { value: renderer.getPixelRatio() }, uGain: { value: 0.6 } },
+  vertexShader: spriteVS({ attr: 'attribute vec3 color;', uni: 'uniform float uGain;', vary: 'varying vec3 vColor;', body: 'vColor = color * uGain;' }),
+  fragmentShader: `
+    varying vec3 vColor; varying float vA;
+    void main() {
+      vec2 p = gl_PointCoord * 2.0 - 1.0; float r2 = dot(p, p);
+      if (r2 > 1.0) discard;
+      gl_FragColor = vec4(vColor * exp(-r2 * 3.0) * vA, 1.0);
+    }`,
+  blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true,
+});
+const dustMat = new THREE.ShaderMaterial({
+  uniforms: { uProj: { value: 1 }, uPR: { value: renderer.getPixelRatio() }, uDust: { value: 0.6 } },
+  vertexShader: spriteVS({ attr: 'attribute float alpha;', uni: 'uniform float uDust;', vary: 'varying float vOp;', body: 'vOp = alpha * uDust;' }),
+  fragmentShader: `
+    varying float vA; varying float vOp;
+    void main() {
+      vec2 p = gl_PointCoord * 2.0 - 1.0; float r2 = dot(p, p);
+      if (r2 > 1.0) discard;
+      gl_FragColor = vec4(0.012, 0.008, 0.01, clamp(vOp * exp(-r2 * 2.5) * vA * 0.9, 0.0, 1.0));
+    }`,
+  blending: THREE.NormalBlending, depthWrite: false, depthTest: false, transparent: true,
+});
+
+// ── 별: 구름 앞쪽/뒤쪽으로 나눠 그리는 순서를 바꿈 (먼지가 뒤쪽 별만 가리도록) ──
+function starPoints(filter, extra = []) {
+  const pos = [], col = [], mag = [];
+  for (let i = 0; i < S.length; i += 7) {
+    if (!filter(S[i + 2])) continue;
+    pos.push(S[i], S[i + 1], S[i + 2]); col.push(S[i + 3], S[i + 4], S[i + 5]); mag.push(S[i + 6]);
+  }
+  for (const e of extra) { pos.push(...e.pos); col.push(...e.col); mag.push(e.mag); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('absmag', new THREE.Float32BufferAttribute(mag, 1));
+  const p = new THREE.Points(g, starMat); p.frustumCulled = false; scene.add(p); return p;
+}
+const sun = { pos: [0, 0, 0], col: [1, 0.93, 0.82], mag: 4.83 };   // 우리 태양(지구 위치)
+const starsNear = starPoints(z => z > -D, [sun]);
+const starsFar = starPoints(z => z <= -D);
+const starXYZ = new Float32Array(S.length / 7 * 3);
+for (let i = 0, j = 0; i < S.length; i += 7, j += 3) { starXYZ[j] = S[i]; starXYZ[j + 1] = S[i + 1]; starXYZ[j + 2] = S[i + 2]; }
+
+function spritePoints(arr, stride, mat, attrs) {
+  const n = arr.length / stride, g = new THREE.BufferGeometry();
+  const ib = new THREE.InterleavedBuffer(arr, stride);
+  g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0));
+  for (const [name, size, off] of attrs) g.setAttribute(name, new THREE.InterleavedBufferAttribute(ib, size, off));
+  const p = new THREE.Points(g, mat); p.frustumCulled = false; scene.add(p); return p;
+}
+const gas = spritePoints(G, 7, gasMat, [['color', 3, 3], ['size', 1, 6]]);
+const dust = spritePoints(Du, 5, dustMat, [['alpha', 1, 3], ['size', 1, 4]]);
+
+// 장식용 먼 별 (실제 데이터 아님: 데이터가 사진 화각 안에만 있어 바깥이 텅 비는 것을 채움)
+const bg = (() => {
+  const n = 6000, pos = [], col = [], mag = [], R = 60000;
+  let s = 12345; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
+    pos.push(R * r * Math.cos(t), R * u, R * r * Math.sin(t));
+    const w = rnd(); col.push(0.75 + 0.25 * w, 0.8 + 0.15 * rnd(), 1.0 - 0.3 * w);
+    mag.push(-3.5 - 4 * Math.pow(rnd(), 3));
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('absmag', new THREE.Float32BufferAttribute(mag, 1));
+  const p = new THREE.Points(g, starMat); p.frustumCulled = false; scene.add(p); return p;
+})();
+$('bgStars').onchange = e => bg.visible = e.target.checked;
+$('gasGain').oninput = e => gasMat.uniforms.uGain.value = 0.6 * e.target.value;
+$('dustGain').oninput = e => dustMat.uniforms.uDust.value = +e.target.value;
+
+function updateOrder() {
+  const front = camera.position.z > -D;          // 지구 쪽에 있으면 앞쪽 별을 마지막에 그림
+  bg.renderOrder = 0;
+  (front ? starsFar : starsNear).renderOrder = 1;
+  gas.renderOrder = 2; dust.renderOrder = 3;
+  (front ? starsNear : starsFar).renderOrder = 4;
+}
+
+// ── 자유 탐사 조작 ───────────────────────────────────────────
+let yaw = 0, pitch = 0, speed = 120, mode = 'free';
+const keys = new Set();
+addEventListener('keydown', e => {
+  keys.add(e.key.toLowerCase());
+  if (e.key === 'Escape' && mode === 'dive') stopDive();
+  if (e.key === '[') setFov(camera.fov * 1.15);
+  if (e.key === ']') setFov(camera.fov / 1.15);
+});
+addEventListener('keyup', e => keys.delete(e.key.toLowerCase()));
+let drag = null;
+canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointerup', () => drag = null);
+canvas.addEventListener('pointermove', e => {
+  if (!drag || mode === 'dive') return;
+  const k = THREE.MathUtils.degToRad(camera.fov) / innerHeight;
+  yaw += (e.clientX - drag[0]) * k; pitch += (e.clientY - drag[1]) * k;
+  pitch = THREE.MathUtils.clamp(pitch, -1.55, 1.55); drag = [e.clientX, e.clientY];
+});
+canvas.addEventListener('wheel', e => { speed *= e.deltaY > 0 ? 0.8 : 1.25; speed = THREE.MathUtils.clamp(speed, 0.05, 20000); e.preventDefault(); }, { passive: false });
+function setFov(f) { camera.fov = THREE.MathUtils.clamp(f, 0.3, 110); camera.updateProjectionMatrix(); }
+function goHome() { camera.position.set(0, 0, 0); yaw = pitch = 0; setFov(photoFov()); speed = 120; }
+$('btnHome').onclick = () => { if (mode === 'dive') stopDive(); goHome(); };
+
+function freeUpdate(dt) {
+  camera.rotation.set(-pitch, -yaw, 0);
+  const v = new THREE.Vector3(
+    (keys.has('d') ? 1 : 0) - (keys.has('a') ? 1 : 0),
+    (keys.has('e') ? 1 : 0) - (keys.has('q') ? 1 : 0),
+    (keys.has('s') ? 1 : 0) - (keys.has('w') ? 1 : 0));
+  if (v.lengthSq()) {
+    v.normalize().applyQuaternion(camera.quaternion).multiplyScalar(speed * dt * (keys.has('shift') ? 6 : 1));
+    camera.position.add(v);
+  }
+}
+
+// ── 다이브(랜덤 여행) ────────────────────────────────────────
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let dive = null;
+function makeJourney(seed) {
+  const rnd = mulberry32(seed);
+  const pois = meta.pois.map(p => ({ ...p, v: new THREE.Vector3(...p.pos) }));
+  for (let i = pois.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [pois[i], pois[j]] = [pois[j], pois[i]]; }
+  const stops = pois.slice(0, 4 + Math.floor(rnd() * 2));
+  const halfH = D * Math.tan(THREE.MathUtils.degToRad(photoFov() / 2));     // 사진 구도의 절반 높이(광년)
+  // 1) 사진 구도에서 첫 경유지 앞 28광년까지 뛰어들기
+  const first = stops[0].v.clone();
+  const entry = first.clone().add(new THREE.Vector3((rnd() - .5) * 10, (rnd() - .5) * 10, 28));
+  // 2) 경유지들을 곁으로 스쳐 지나가는 곡선
+  const pts = [entry];
+  for (const s of stops) {
+    const off = new THREE.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize().multiplyScalar(2.5 + rnd() * 5);
+    pts.push(s.v.clone().add(off));
+  }
+  const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  return { seed, rnd, stops, entry, curve, halfH, T1: 14, T2: 14 + 7 * stops.length, T3: 14 + 7 * stops.length + 9 };
+}
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let lastLook = new THREE.Vector3(0, 0, -D);
+function diveUpdate(t) {
+  const J = dive.j;
+  if (t < J.T1) {                                        // ① 다이브
+    const u = ease(t / J.T1);
+    const r0 = J.entry.length(), r1 = 28;
+    const dir = J.entry.clone().normalize();
+    const start = new THREE.Vector3(0, 0, 0);
+    const pos = start.lerp(J.entry, u);
+    camera.position.copy(pos);
+    const remain = Math.max(pos.distanceTo(J.stops[0].v), 1);
+    setFov(Math.min(2 * THREE.MathUtils.radToDeg(Math.atan(J.halfH / remain)), 72));
+    lastLook.lerpVectors(new THREE.Vector3(0, 0, -D), J.stops[0].v, u);
+    camera.lookAt(lastLook);
+    caption(t < 4 ? `여행 #${J.seed} · 내 사진 속으로` : t < 10 ? `${Math.round(pos.length()).toLocaleString()} 광년` : '');
+  } else if (t < J.T2) {                                 // ② 성운 속 탐사
+    const u = (t - J.T1) / (J.T2 - J.T1);
+    const pos = J.curve.getPointAt(ease(u) * 0.999);
+    camera.position.copy(pos);
+    const ahead = J.curve.getPointAt(Math.min(ease(u) + 0.06, 1));
+    const k = Math.min(Math.floor(u * J.stops.length), J.stops.length - 1);
+    const target = ahead.clone().lerp(J.stops[k].v, 0.5);
+    lastLook.lerp(target, 0.06);
+    camera.lookAt(lastLook);
+    setFov(THREE.MathUtils.lerp(camera.fov, 68, 0.03));
+    const st = J.stops[k];
+    caption(st.type === 'star' ? `${st.temp_k.toLocaleString()}K 의 뜨거운 별` : st.type === 'dust' ? '빛을 가리는 먼지 구름' : '빛나는 수소 가스');
+  } else if (t < J.T3) {                                 // ③ 지구 쪽 돌아보기
+    const u = ease((t - J.T2) / (J.T3 - J.T2));
+    lastLook.lerp(new THREE.Vector3(0, 0, 0), 0.04 + u * 0.05);
+    camera.lookAt(lastLook);
+    setFov(THREE.MathUtils.lerp(camera.fov, 40, 0.03));
+    caption(`저 너머 ${Math.round(camera.position.length()).toLocaleString()} 광년 밖에서 이 사진을 찍었습니다`);
+  } else {
+    stopDive();
+  }
+}
+let capTimer = null;
+function caption(text) {
+  const el = $('caption');
+  if (el.dataset.t === text) return;
+  el.dataset.t = text; el.style.opacity = 0;
+  clearTimeout(capTimer);
+  if (text) capTimer = setTimeout(() => { el.textContent = text; el.style.opacity = 1; }, 400);
+}
+
+// 영상·엽서는 2D 캔버스에 화면과 글씨를 합쳐서 만듦 (HTML 글씨는 WebGL 캔버스에 안 찍히므로)
+const comp = document.createElement('canvas'); const cx = comp.getContext('2d');
+function composite(lines) {
+  comp.width = canvas.width; comp.height = canvas.height;
+  cx.drawImage(canvas, 0, 0);
+  const s = comp.height / 900;
+  cx.font = `600 ${Math.round(26 * s)}px Pretendard, 'Noto Sans KR', sans-serif`;
+  cx.fillStyle = '#fff'; cx.shadowColor = '#000'; cx.shadowBlur = 10 * s;
+  lines.forEach((l, i) => { cx.font = `${i ? 400 : 700} ${Math.round((i ? 18 : 28) * s)}px Pretendard, 'Noto Sans KR', sans-serif`; cx.fillText(l, 36 * s, comp.height - (36 + (lines.length - 1 - i) * 30) * s); });
+  const cap = $('caption').style.opacity === '1' ? $('caption').textContent : '';
+  if (cap) { cx.textAlign = 'center'; cx.font = `600 ${Math.round(30 * s)}px Pretendard, 'Noto Sans KR', sans-serif`; cx.fillText(cap, comp.width / 2, comp.height - 110 * s); cx.textAlign = 'left'; }
+  cx.shadowBlur = 0;
+}
+let recorder = null, chunks = [];
+function startDive() {
+  let seed = +$('seed').value || Math.floor(Math.random() * 999999) + 1;
+  $('seed').value = seed;
+  goHome();
+  dive = { j: makeJourney(seed), t0: performance.now() };
+  lastLook.set(0, 0, -D);
+  mode = 'dive'; $('mode').textContent = `다이브 #${seed}`;
+  if ($('rec').checked) {
+    composite([]);
+    const stream = comp.captureStream(30);
+    const mime = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+    recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 12e6 });
+    chunks = []; recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+    recorder.onstop = () => download(new Blob(chunks, { type: 'video/webm' }), `dive-${seed}.webm`);
+    recorder.start(1000);
+  }
+}
+function stopDive() {
+  if (recorder) { recorder.stop(); recorder = null; }
+  mode = 'free'; dive = null; caption('');
+  $('mode').textContent = '자유 탐사';
+  const q = camera.quaternion, e = new THREE.Euler().setFromQuaternion(q, 'YXZ');
+  yaw = -e.y; pitch = -e.x;
+}
+$('btnDive').onclick = startDive;
+function download(blob, name) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+$('btnPostcard').onclick = () => {
+  composite([meta.title, `지구에서 ${Math.round(camera.position.length()).toLocaleString()} 광년 떨어진 곳에서 · ${new Date().toLocaleDateString('ko-KR')}`,
+    `별 위치: ESA/Gaia DR3 실측 · 성운 깊이: 해석${$('seed').value ? ' · 여행 #' + $('seed').value : ''}`]);
+  comp.toBlob(b => download(b, `postcard-${Date.now()}.png`), 'image/png');
+};
+
+// ── HUD ─────────────────────────────────────────────────────
+function nearestStar(p) {
+  let best = Infinity;
+  for (let j = 0; j < starXYZ.length; j += 3) {
+    const dx = starXYZ[j] - p.x, dy = starXYZ[j + 1] - p.y, dz = starXYZ[j + 2] - p.z;
+    const d = dx * dx + dy * dy + dz * dz; if (d < best) best = d;
+  }
+  return Math.sqrt(best);
+}
+const fmt = d => d >= 100 ? Math.round(d).toLocaleString() + ' 광년' : d >= 1 ? d.toFixed(1) + ' 광년' : (d * 63241).toFixed(0) + ' AU';
+let hudT = 0;
+
+// ── 메인 루프 ───────────────────────────────────────────────
+resize(); goHome();
+$('loading').classList.add('hidden');
+let prev = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min((now - prev) / 1000, 0.1); prev = now;
+  if (mode === 'dive') diveUpdate((now - dive.t0) / 1000); else freeUpdate(dt);
+  camera.updateMatrixWorld();
+  const proj = innerHeight * renderer.getPixelRatio() / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / renderer.getPixelRatio();
+  gasMat.uniforms.uProj.value = dustMat.uniforms.uProj.value = proj;
+  starMat.uniforms.uFovGain.value = THREE.MathUtils.clamp(40 / camera.fov, 1, 60);
+  updateOrder();
+  renderer.render(scene, camera);
+  if (recorder) composite([meta.title, `여행 #${dive?.j.seed ?? ''}`]);
+  if ((hudT += dt) > 0.25) {
+    hudT = 0;
+    const p = camera.position;
+    $('dEarth').textContent = fmt(p.length());
+    $('dCloud').textContent = fmt(Math.abs(-D - p.z));
+    $('dStar').textContent = fmt(nearestStar(p));
+    $('speed').textContent = mode === 'dive' ? '자동' : fmt(speed).replace('광년', '광년/초');
+    $('fov').textContent = camera.fov.toFixed(camera.fov < 10 ? 2 : 0) + '°';
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+{
+ "title": "불꽃·말머리 성운",
+ "created": "2026-11-19",
+ "cloud_distance_ly": 1260.7,
+ "thickness_ly": 14.0,
+ "fov_x_deg": 2.1709106120991404,
+ "fov_y_deg": 1.4520979872040918,
+ "counts": {
+  "stars": 8314,
+  "gas": 522685,
+  "dust": 3092
+ },
+ "stars_placed_at_cloud": 41,
+ "pois": [
+  {
+   "type": "gas",
+   "pos": [
+    -5.81,
+    7.02,
+    -1262.14
+   ]
+  },
+  {
+   "type": "gas",
+   "pos": [
+    -7.91,
+    -1.47,
+    -1254.99
+   ]
+  },
+  {
+   "type": "gas",
+   "pos": [
+    1.93,
+    -14.57,
+    -1264.63
+   ]
+  },
+  {
+   "type": "gas",
+   "pos": [
+    -16.09,
+    -15.78,
+    -1263.94
+   ]
+  },
+  {
+   "type": "gas",
+   "pos": [
+    5.18,
+    6.69,
+    -1264.88
+   ]
+  },
+  {
+   "type": "gas",
+   "pos": [
+    6.29,
+    -2.79,
+    -1260.84
+   ]
+  },
+  {
+   "type": "dust",
+   "pos": [
+    -6.32,
+    -7.53,
+    -1255.54
+   ]
+  },
+  {
+   "type": "dust",
+   "pos": [
+    -5.2,
+    5.68,
+    -1254.0
+   ]
+  },
+  {
+   "type": "dust",
+   "pos": [
+    -13.45,
+    -0.13,
+    -1250.43
+   ]
+  },
+  {
+   "type": "star",
+   "pos": [
+    3.53,
+    -15.3,
+    -1260.56
+   ],
+   "temp_k": 14546,
+   "abs_mag": -4.25
+  },
+  {
+   "type": "star",
+   "pos": [
+    -8.03,
+    -15.98,
+    -1281.89
+   ],
+   "temp_k": 16459,
+   "abs_mag": -1.8
+  },
+  {
+   "type": "star",
+   "pos": [
+    3.73,
+    -16.7,
+    -1394.25
+   ],
+   "temp_k": 14634,
+   "abs_mag": -1.51
+  },
+  {
+   "type": "star",
+   "pos": [
+    3.59,
+    -15.83,
+    -1307.9
+   ],
+   "temp_k": 15119,
+   "abs_mag": -1.24
+  }
+ ],
+ "credits": "Star positions and distances: ESA/Gaia/DPAC (Gaia DR3), Bailer-Jones et al. 2021; bright stars: Hipparcos (van Leeuwen 2007). Nebula depth is an artistic interpretation."
+}
